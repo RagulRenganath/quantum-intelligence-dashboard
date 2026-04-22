@@ -167,7 +167,15 @@
     // =========================================================================
     // PASTE YOUR FREE GROQ API KEY HERE
     // =========================================================================
-    const GROQ_API_KEY = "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"; 
+    // Secure Local Storage Key Manager
+let GROQ_API_KEY = localStorage.getItem("quantum_groq_key");
+
+if (!GROQ_API_KEY) {
+    GROQ_API_KEY = prompt("Security Lock: Please enter your Groq API Key to initialize the Quantum Dashboard.");
+    if (GROQ_API_KEY) {
+        localStorage.setItem("quantum_groq_key", GROQ_API_KEY);
+    }
+}
     
     const rssFeeds = {
         'finance': 'https://www.thehindubusinessline.com/markets/feeder/default.rss',
